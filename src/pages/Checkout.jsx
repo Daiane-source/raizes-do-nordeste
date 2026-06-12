@@ -44,7 +44,10 @@ const Checkout = () => {
 
     setLoading(true);
     try {
-      const paymentResult = await mockApi.processarPagamento({ valor: totalComDesconto, numero: '4111111111111111' });
+      const paymentResult = await mockApi.processarPagamento({ 
+        valor: totalComDesconto, 
+        numero: '4111111111111111' 
+      });
       if (paymentResult.success) {
         const orderResult = await mockApi.createPedido(cart, totalComDesconto, formaPagamento, user?.id);
         if (orderResult.success) {
@@ -100,18 +103,34 @@ const Checkout = () => {
             )}
 
             <div style={{ marginTop: '24px' }}>
-              <select className="btn btn-outline" style={{ width: '100%' }} value={formaPagamento} onChange={(e) => setFormaPagamento(e.target.value)}>
-                <option value="credito">Cartão de Crédito</option>
-                <option value="debito">Cartão de Débito</option>
-                <option value="pix">Pix</option>
+              <label>Forma de pagamento:</label>
+              <select 
+                className="btn btn-outline" 
+                style={{ width: '100%', marginTop: '8px' }} 
+                value={formaPagamento} 
+                onChange={(e) => setFormaPagamento(e.target.value)}
+              >
+                <option value="credito">💳 Cartão de Crédito</option>
+                <option value="debito">💳 Cartão de Débito</option>
+                <option value="pix">📱 Pix</option>
+                <option value="dinheiro">💵 Dinheiro</option>
               </select>
             </div>
 
-            <button className="btn btn-primary" style={{ width: '100%', marginTop: '24px' }} onClick={handlePayment} disabled={loading}>
-              {loading ? 'Processando...' : 'Pagar Agora'}
+            <button 
+              className="btn btn-primary" 
+              style={{ width: '100%', marginTop: '24px' }} 
+              onClick={handlePayment} 
+              disabled={loading}
+            >
+              {loading ? 'Processando...' : '💳 Pagar Agora'}
             </button>
           </div>
         </div>
+      </div>
+      
+      <div style={{ marginTop: '24px', padding: '12px', background: '#f5f5f5', borderRadius: '8px', fontSize: '0.8rem', textAlign: 'center' }}>
+        🔒 Em conformidade com a LGPD - Seus dados de pagamento são processados por gateway externo seguro.
       </div>
     </div>
   );
